@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>ゴ魔乙 使い魔データ | 限界突破MAXの魔力・HP・スキル倍率一覧（非公式）</title>
+<meta name="description" content="ゴシックは魔法乙女（ゴ魔乙）の使い魔の、限界突破MAX時の魔力・HP、ショット、スキル倍率、ユニオンスキル倍率を検索・並べ替えできる非公式の一覧です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131020;--surface:#1c172e;--surface2:#241d3a;--line:rgba(201,164,92,.22);--line-soft:rgba(200,180,255,.10);--text:#ece6f6;--muted:#a99fc4;--gold:#c9a45c;--gold-soft:rgba(201,164,92,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);font-size:20px}
+body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;color:var(--text);background:radial-gradient(1100px 500px at 80% -10%,rgba(120,80,180,.14),transparent 60%),radial-gradient(900px 400px at 10% 0%,rgba(201,164,92,.07),transparent 55%),var(--bg);min-height:100vh;line-height:1.6}
+a{color:inherit}
+button,select,input{font-family:inherit;color:var(--text)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 64px}
+.site-nav{display:flex;justify-content:center;gap:8px;padding-top:16px;font-size:.8125rem}
+.site-nav a{padding:5px 16px;border:1px solid var(--line-soft);border-radius:999px;text-decoration:none;color:var(--muted)}
+.site-nav a[aria-current]{border-color:var(--gold);background:var(--gold-soft);color:var(--text)}
+header{padding:24px 0 20px;text-align:center}
+h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(26px,5vw,40px);letter-spacing:.08em;background:linear-gradient(180deg,#f0e3c0 20%,var(--gold) 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
+.site-sub{margin-top:6px;color:var(--muted);font-size:.8125rem;letter-spacing:.08em}
+.meta-line{margin-top:10px;font-size:.75rem;color:var(--muted)}
+.meta-line b{color:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--line-soft);border-top-color:var(--line);border-radius:12px;padding:16px;margin:8px 0 20px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls+.controls{margin-top:12px}
+.controls input[type=search],.controls select,.btn{background:var(--surface2);border:1px solid var(--line-soft);border-radius:8px;padding:8px 12px;font-size:.8125rem;min-height:44px}
+.controls input[type=search]{flex:1 1 260px;min-width:0}
+.controls select{max-width:100%}
+@media (max-width:860px){.controls select{flex:1 1 200px}}
+.chip{--c:#8a8598;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);color:color-mix(in srgb,var(--c) 60%,white);border-radius:999px;min-width:48px;min-height:44px;padding:5px 14px;font-size:.875rem}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 45%,transparent);color:#fff;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.check{display:flex;align-items:center;gap:8px;font-size:.8125rem;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.result{font-size:.8125rem;color:var(--muted);margin-bottom:8px}
+.result b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:.75rem}
+thead th{position:sticky;top:0;background:var(--surface2);z-index:1;text-align:left;font-weight:500;white-space:nowrap;border-bottom:1px solid var(--line)}
+th button{background:none;border:0;width:100%;padding:10px 8px;font-size:.75rem;text-align:inherit;font-weight:500}
+th.plain{padding:10px 8px}
+th[aria-sort] button{color:var(--gold)}
+td{padding:9px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tbody tr:hover{background:var(--gold-soft)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{text-align:right}
+.name a{font-weight:700;text-decoration-color:var(--line);text-underline-offset:3px}
+.attr{--c:#8a8598;display:inline-block;padding:0 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 55%,white)}
+[data-a="火"]{--c:#e0573f}[data-a="水"]{--c:#3f8fe0}[data-a="風"]{--c:#4fae62}[data-a="光"]{--c:#e3c04a}[data-a="闇"]{--c:#a56be0}
+.sub{display:block;color:var(--muted);font-size:.6875rem}
+.lab{display:none}
+.more{display:block;margin:20px auto 0;padding:10px 28px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--line-soft);border-radius:12px}
+.notes{margin-top:40px;font-size:.8125rem;line-height:1.9}
+.notes h2{font-family:"Shippori Mincho B1",serif;font-size:1rem;color:var(--gold);margin:20px 0 6px}
+.notes ul{padding-left:1.3em}
+footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.6875rem;letter-spacing:.06em}
+@media (max-width:860px){
+  thead{display:none}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  td{display:block;border:0;padding:0;text-align:left;font-size:.8125rem;min-width:0;overflow-wrap:anywhere}
+  td.name{grid-column:1/-1;font-size:.9375rem}
+  td.at{position:absolute;right:14px;top:12px}
+  tbody tr{position:relative}
+  td.name{padding-right:52px}
+  td.n{text-align:left}
+  .lab{display:block;color:var(--muted);font-size:.6875rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="ページの切り替え"><a href="https://irregularprime-source.github.io/gomaotsu-videos/">動画索引</a><a href="./" aria-current="page">使い魔データ</a></nav>
+  <header>
+    <h1>ゴ魔乙 使い魔データ</h1>
+    <p class="site-sub">限界突破MAXの魔力・HP・ショット・スキル倍率（非公式）</p>
+    <p class="meta-line">掲載 <b id="total">-</b> 体　／　データの時点 <span id="asof">-</span></p>
+  </header>
+  <main>
+  <section class="panel" aria-label="絞り込みと並べ替え">
+    <div class="controls">
+      <input type="search" id="q" aria-label="使い魔名・ショット名で検索" placeholder="使い魔名・ショット名で検索">
+      <select id="type" aria-label="スキルの種類"><option value="">スキル：すべて</option></select>
+      <select id="shot" aria-label="ショット"><option value="">ショット：すべて</option></select>
+    </div>
+    <div class="controls">
+      <span id="attrs" role="group" aria-label="属性（複数選べます）" class="controls"></span>
+      <label class="check"><input type="checkbox" id="uni">ユニオン持ちのみ</label>
+      <select id="sort" aria-label="並べ替え">
+        <option value="12d">お知らせが新しい順</option><option value="12a">お知らせが古い順</option>
+        <option value="2d">魔力が高い順</option><option value="2a">魔力が低い順</option>
+        <option value="3d">HPが高い順</option><option value="3a">HPが低い順</option>
+        <option value="6d">スキル倍率が高い順</option><option value="6a">スキル倍率が低い順</option>
+        <option value="14d">スキル秒数が長い順</option><option value="14a">スキル秒数が短い順</option>
+        <option value="15d">スキル弾数が多い順</option><option value="15a">スキル弾数が少ない順</option>
+        <option value="9d">ユニオン倍率が高い順</option><option value="9a">ユニオン倍率が低い順</option>
+      </select>
+      <button class="btn" id="clear" type="button">条件をクリア</button>
+    </div>
+  </section>
+  <p class="result" aria-live="polite"><b id="hit">0</b> 体が該当（<span id="shown">0</span> 体を表示中）</p>
+  <table>
+    <thead><tr>
+      <th class="plain" scope="col">使い魔</th><th class="plain" scope="col">属性</th>
+      <th class="n" scope="col" data-k="2"><button type="button">魔力</button></th>
+      <th class="n" scope="col" data-k="3"><button type="button">HP</button></th>
+      <th class="plain" scope="col">ショット</th><th class="plain" scope="col">スキル</th>
+      <th class="n" scope="col" data-k="6"><button type="button">スキル倍率</button></th>
+      <th class="n" scope="col" data-k="9"><button type="button">ユニオン倍率</button></th>
+      <th class="n" scope="col" data-k="12"><button type="button">お知らせ日</button></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>条件に合う使い魔がいません。絞り込みを変えてみてください。</p>
+  <button class="btn more" id="more" type="button" hidden>もっと見る</button>
+  <section class="notes">
+    <h2>数値の見方</h2>
+    <ul>
+      <li>魔力とHPは、限界突破MAX・最終進化・レベルMAXのときの値です。</li>
+      <li>スキル倍率は、最終進化・スキルレベルMAXのときの値です。秒数や発数が違うため、種類の違うスキルどうしの倍率は、そのまま強さの比較にはなりません。</li>
+      <li>スキル秒数・弾数の並べ替えは、ユニオンなしの値を使います。同じ値なら、スキル倍率が高い順です。バレットガードは秒数がお知らせにないため、秒数のある使い魔の後に、特大・大・中・小の順（短い順ではその逆）で並びます。</li>
+      <li>「固定」は、お知らせで「固定魔力」と書かれているスキルです。</li>
+      <li>ユニオン倍率は、対象の使い魔をショットに編成したときの最大の倍率です。</li>
+      <li>お知らせ日は、2023年以降のお知らせに最初に載った日です。実装された日とは限りません。</li>
+      <li>乙女開花後のショットや値は載せていません。</li>
+    </ul>
+    <h2>掲載の範囲</h2>
+    <p>2023年1月以降の公式お知らせに、限界突破MAXの魔力とHPが載った使い魔が対象です。全員は載っていません。使い魔名から、元のお知らせを開けます。</p>
+    <h2>このページについて</h2>
+    <p>個人が作った非公式のページで、株式会社ケイブとは関係ありません。ゲームの名称や内容に関する権利は株式会社ケイブに、コラボ作品に関する権利は各権利者にあります。数値は公式お知らせから自動で集めたもので、誤りがあるかもしれません。正しい値はゲーム内で確かめてください。</p>
+    <p>誤りの報告や掲載に関する連絡先：<a href="https://github.com/irregularprime-source/gomaotsu-cards/issues" rel="noopener" target="_blank">GitHub Issues</a>、<a href="https://x.com/irregular_prime" rel="noopener" target="_blank">X（@irregular_prime）</a></p>
+  </section>
+  </main>
+  <footer>ゴ魔乙 使い魔データ（非公式ファンサイト）</footer>
+</div>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

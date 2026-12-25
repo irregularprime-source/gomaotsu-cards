@@ -1,0 +1,9 @@
+# ゴ魔乙 使い魔データ（非公式）
+
+スマートフォンゲーム「ゴシックは魔法乙女」の使い魔について、限界突破MAXの魔力・HP、ショット、スキル倍率、ユニオンスキル倍率を検索・並べ替えできるページです。
+
+- ページ: https://irregularprime-source.github.io/gomaotsu-cards/
+- 数値は、2023年1月以降の公式お知らせに載ったものを集めています。誤りがあるかもしれないので、正しい値はゲーム内で確かめてください。
+- 個人が作った非公式のページで、株式会社ケイブとは関係ありません。ゲームの名称や内容に関する権利は株式会社ケイブに、コラボ作品に関する権利は各権利者にあります。
+
+誤りの報告や掲載に関する連絡は、[Issues](https://github.com/irregularprime-source/gomaotsu-cards/issues) か [X（@irregular_prime）](https://x.com/irregular_prime) へお願いします。

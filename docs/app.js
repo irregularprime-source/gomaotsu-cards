@@ -2,13 +2,18 @@
 // 列の番号は cards.js の先頭のコメントを参照
 const D = window.CARDS, PAGE = 100, $ = id => document.getElementById(id);
 const S = { attrs: new Set(), k: 12, dir: -1, n: PAGE };
-// 並べ替え用に、秒数(14)と弾数(15)を「秒・発など」の列から取り出す
-for (const r of D) for (const [k, u] of [[14, "秒"], [15, "発"]]) {
-  const m = r[8].match("([\\d.]+)" + u);
+// 並べ替え用に、秒数(14)・弾数(15)・HP回復量(16)・ユニオンのHP回復量(17)を文字の列から取り出す
+for (const r of D) for (const [k, col, u] of [[14, 8, "秒"], [15, 8, "発"], [16, 8, "回復"], [17, 10, "回復"]]) {
+  const m = r[col].match("([\\d.]+)" + u);
   r[k] = m ? parseFloat(m[1]) : null;
 }
 // バレットガードは秒数の代わりに「特大・大・中・小」で書かれている
 const GUARD = ["小", "中", "大", "特大"].map(s => "効果時間" + s);
+for (const r of D) r[18] = GUARD.includes(r[8]) ? GUARD.indexOf(r[8]) : null;
+// 並べ替えの列に値がない使い魔どうしは、代わりの列で並べる(倍率→HP回復量、秒数→効果時間の大小)
+const ALT = { 6: 16, 9: 17, 14: 18 };
+// 同じ値のときに、大きい順で比べる列
+const TIE = { 6: [14], 9: [], 14: [6, 16], 15: [6], 16: [14, 17], 17: [] };
 // 全角・半角、大文字・小文字、ひらがな・カタカナの違いを無視して検索する
 const norm = s => s.normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
 const KEY = D.map(r => norm(r[0] + " " + r[4]));
@@ -48,15 +53,16 @@ function render() {
     return (!S.attrs.size || S.attrs.has(r[1])) && (!ty || r[5] === ty) && (!sh || r[4] === sh) && (!uni || r[10]) && words.every(w => KEY[i].includes(w));
   });
   // 値のない使い魔は、昇順でも降順でも最後に置く
+  const cmp = (x, y, k, dir) => {
+    const a = D[x][k], b = D[y][k];
+    if (a === null || b === null) return (a === null) - (b === null);
+    return (a < b ? -1 : a > b ? 1 : 0) * dir;
+  };
   list.sort((x, y) => {
-    const a = D[x][S.k], b = D[y][S.k];
-    if (S.k === 14 && a === null && b === null) {
-      const g = GUARD.indexOf(D[x][8]), h = GUARD.indexOf(D[y][8]);
-      if (g < 0 || h < 0) return (g < 0) - (h < 0) || y - x;
-      return (g - h) * S.dir || y - x;
-    }
-    if (a === null || b === null) return (a === null) - (b === null) || y - x;
-    return (a < b ? -1 : a > b ? 1 : 0) * S.dir || (S.k > 13 ? D[y][6] - D[x][6] : 0) || y - x;
+    let c = cmp(x, y, S.k, S.dir);
+    if (!c && S.k in ALT && D[x][S.k] === null) c = cmp(x, y, ALT[S.k], S.dir);
+    for (const k of TIE[S.k] || []) c = c || cmp(x, y, k, -1);
+    return c || y - x;
   });
   $("rows").replaceChildren(...list.slice(0, S.n).map(i => row(D[i])));
   $("hit").textContent = list.length.toLocaleString();

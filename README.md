@@ -16,6 +16,10 @@
 
 [ゴ魔乙 動画索引](https://irregularprime-source.github.io/gomaotsu-videos/) と、ページ上部のリンクで行き来できます。
 
+## アクセス解析
+
+閲覧数と流入元を知るため、[GoatCounter](https://www.goatcounter.com/) を使っています。Cookie は使いません（[公式の説明](https://www.goatcounter.com/help/privacy)）。動画索引と同じ集計先で、`/gomaotsu-cards/` のパスで区別します。計測スクリプトは、中身が固定される版を改ざん検知（SRI）付きで読み込みます。
+
 ## 連絡先
 
 誤りの報告や掲載に関する連絡は、[Issues](https://github.com/irregularprime-source/gomaotsu-cards/issues) か [X（@irregular_prime）](https://x.com/irregular_prime) へお願いします。
